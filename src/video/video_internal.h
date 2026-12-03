@@ -90,6 +90,11 @@ struct display {
 	unsigned int width;
 	unsigned int height;
 
+	/* Panel size from the connector, only set for built-in panels */
+	unsigned int mm_width;
+	unsigned int mm_height;
+	unsigned int native_height;
+
 	struct video *video;
 
 	struct shl_hook *hook;

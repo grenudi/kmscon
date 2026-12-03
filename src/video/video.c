@@ -34,6 +34,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include "panel.h"
 #include "shl/dlist.h"
 #include "shl/eloop.h"
 #include "shl/hook.h"
@@ -249,6 +250,16 @@ unsigned int display_get_height(struct display *disp)
 		return 0;
 
 	return disp->height;
+}
+
+SHL_EXPORT
+unsigned int display_get_scale(struct display *disp)
+{
+	if (!disp)
+		return 1;
+
+	return panel_scale(disp->native_height, disp->mm_width, disp->mm_height, disp->width,
+			   disp->height);
 }
 
 SHL_EXPORT

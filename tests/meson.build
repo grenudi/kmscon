@@ -97,3 +97,11 @@ test_tsm = executable(
 test('test_tsm', test_tsm)
 
 subdir('tsm')
+
+test_panel = executable(
+    'test_panel',
+    'test_panel.c',
+    include_directories: src_inc,
+    dependencies: [libdrm_deps, eloop_deps, shl_deps],
+)
+test('test_panel', test_panel)
