@@ -557,9 +557,31 @@ static void mouse_event(void *data, bool enabled, bool track_pixels)
 	tsm_vte_selection_reset(term->vte);
 }
 
+/*
+ * Smallest automatic font height: 16 px, times the scale of the densest built-in
+ * panel (see panel.h), so that a phone's console is readable at first sight.
+ */
+static unsigned int term_min_font_height(struct kmscon_terminal *term)
+{
+	unsigned int scale = 1;
+	struct screen *scr;
+
+	dlist_for_each_entry(scr, &term->screens, list)
+	{
+		unsigned int s;
+
+		if (!scr->enabled)
+			continue;
+		s = display_get_scale(scr->disp);
+		if (s > scale)
+			scale = s;
+	}
+	return 16 * scale;
+}
+
 static unsigned int terminal_get_auto_font_size(struct kmscon_terminal *term)
 {
-	unsigned int width, height, font_height;
+	unsigned int width, height, font_height, min_height;
 
 	if (!term->auto_font_size)
 		return term->font_size;
@@ -576,7 +598,8 @@ static unsigned int terminal_get_auto_font_size(struct kmscon_terminal *term)
 	if (font_height > height / 40)
 		font_height = height / 40;
 
-	return font_height < 16 ? 16 : font_height;
+	min_height = term_min_font_height(term);
+	return font_height < min_height ? min_height : font_height;
 }
 
 static int font_set(struct kmscon_terminal *term, unsigned int new_size)

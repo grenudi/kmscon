@@ -90,6 +90,23 @@ struct drm_display {
 	void (*done_modeset)(struct display *disp, int status);
 };
 
+/*
+ * Only built-in panels report a physical size that is worth trusting, as it comes
+ * from the panel driver or the panel's own EDID.
+ */
+static inline bool drm_connector_is_builtin(uint32_t connector_type)
+{
+	switch (connector_type) {
+	case DRM_MODE_CONNECTOR_DSI:
+	case DRM_MODE_CONNECTOR_eDP:
+	case DRM_MODE_CONNECTOR_LVDS:
+	case DRM_MODE_CONNECTOR_DPI:
+		return true;
+	default:
+		return false;
+	}
+}
+
 int drm_display_set_dpms(struct display *disp, enum display_dpms dpms);
 
 int drm_display_setup_cursor(struct display *disp, const uint32_t *pixels, unsigned int width,

@@ -1450,6 +1450,12 @@ static void bind_display(struct video *video, drmModeRes *res, drmModeConnector 
 	ddrm = disp->data;
 	init_modes(disp, conn);
 
+	if (drm_connector_is_builtin(conn->connector_type)) {
+		disp->mm_width = conn->mmWidth;
+		disp->mm_height = conn->mmHeight;
+		disp->native_height = ddrm->default_mode.vdisplay;
+	}
+
 	ddrm->connector.id = conn->connector_id;
 	disp->dpms = drm_get_dpms(vdrm->fd, conn);
 	log_info("display %s DPMS is %s", disp->name, dpms_to_name(disp->dpms));
